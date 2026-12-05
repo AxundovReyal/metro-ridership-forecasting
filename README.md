@@ -168,7 +168,7 @@ WAPE during weekday **peak hours** (07–09 and 16–19), which matter most for 
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-username>/metro-ridership-forecasting.git
+git clone https://github.com/AxundovReyal/metro-ridership-forecasting.git
 cd metro-ridership-forecasting
 pip install -r requirements.txt
 
