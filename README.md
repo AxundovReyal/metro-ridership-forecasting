@@ -138,7 +138,7 @@ streamlit run app/dashboard.py
 | [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) | hourly temperature, precipitation and snowfall for NYC | free, no key |
 | [`holidays`](https://pypi.org/project/holidays/) | US / New York public holidays | Python package |
 
-Data is downloaded automatically on the first run and cached in `data/`.
+A cached copy of the data used in this study is included in `data/`, so the benchmark runs without downloading anything. To use a different period or more stations, change `configs/mta.yaml` and the data will be downloaded automatically.
 
 ## Method
 
