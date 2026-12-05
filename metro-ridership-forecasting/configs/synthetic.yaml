@@ -1,0 +1,41 @@
+# Offline demo on realistic synthetic data (no internet needed)
+seed: 42
+output_dir: results/synthetic
+data:
+  source: synthetic
+  start: "2025-01-01"
+  end: "2025-07-01"
+  n_stations: 8
+  cache_dir: data
+weather: true
+horizon: 24              # forecast the next 24 hours, issued every day at 00:00
+split:
+  val_days: 28
+  test_days: 56
+models:
+  - seasonal_naive_daily
+  - seasonal_naive_weekly
+  - same_hour_4w_mean
+  - lightgbm
+  - lightgbm_no_weather
+  - lstm
+  - chronos
+lightgbm:
+  objective: tweedie
+  learning_rate: 0.03
+  num_leaves: 63
+  n_estimators: 3000
+  early_stopping: 100
+lstm:
+  context: 168           # one week of history
+  hidden: 64
+  layers: 2
+  epochs: 8
+  batch_size: 256
+  lr: 0.001
+  train_stride: 2
+  patience: 4
+chronos:
+  model: amazon/chronos-bolt-small
+  context: 1024
+  batch_size: 64
